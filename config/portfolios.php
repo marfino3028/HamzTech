@@ -455,7 +455,7 @@ return [
         'desc' => 'Super app Kementerian Perdagangan — Integrated Internal Services dalam satu pintu untuk pegawai Kemendag: presensi face recognition, tata naskah dinas elektronik, jadwal terintegrasi (TNDE, E-SPPD, HRIS), informasi kepegawaian, dan banyak lagi. Diakses via Single Sign On (SSO) Intra Kemendag.',
         'desc_en' => 'The Ministry of Trade super app — Integrated Internal Services in one place for Kemendag staff: face recognition attendance, electronic official correspondence, integrated scheduling (TNDE, E-SPPD, HRIS), staffing information, and much more. Accessed via Intra Kemendag Single Sign On (SSO).',
         'tech' => 'Flutter',
-        'url' => 'https://apps.apple.com/id/app/e-kemendag-mobile/',
+        'url' => 'https://apps.apple.com/id/app/e-kemendag-mobile/id1531618043',
         'type' => 'mobile',
     ],
 
