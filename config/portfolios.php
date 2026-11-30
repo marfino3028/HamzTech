@@ -193,18 +193,6 @@ return [
         'type' => 'web',
     ],
 
-    'knowledge-technocare-nuxt-nest' => [
-        'title' => 'Knowledge Base Technocare',
-        'slug' => 'knowledge-technocare-nuxt-nest',
-        'image' => 'knowledgetechnocare1.png',
-        'images' => ['knowledgetechnocare1.png', 'knowledgetechnocare2.png', 'knowledgetechnocare3.png'],
-        'desc' => 'Learning management system untuk pengguna produk aplikasi kesehatan Technocare. Berisi panduan per modul (worklist dokter & perawat, farmasi, laboratorium, radiologi, hemodialisa, dan lainnya) yang dapat diakses oleh pengguna yang memiliki akun.',
-        'desc_en' => 'A learning management system for users of Technocare health application products. It contains guides per module (doctor & nurse worklist, pharmacy, laboratory, radiology, hemodialysis, and more) accessible to users with an account.',
-        'tech' => 'Nuxt.js + NestJS',
-        'url' => 'https://knowledge.technocare.id',
-        'type' => 'web',
-    ],
-
     'pratamainnovation-nuxt-laravel' => [
         'title' => 'Pratama Tech Innovations',
         'slug' => 'pratamainnovation-nuxt-laravel',

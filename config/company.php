@@ -61,7 +61,6 @@ return [
     ],
 
     'partners' => [
-        ['name' => 'Technocare', 'logo' => 'technocare.png', 'url' => 'https://technocare.id'],
         ['name' => 'Konvertin',  'logo' => 'konvertin.png', 'url' => 'https://konvertin.id'],
         ['name' => 'Liburania',  'logo' => 'liburania.png', 'url' => 'https://liburania.com'],
         ['name' => 'Freedoms of Travellers', 'logo' => 'foftravellers.png', 'url' => 'https://foftravellers.com'],
