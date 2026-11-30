@@ -193,18 +193,6 @@ return [
         'type' => 'web',
     ],
 
-    'technocare-nuxt-nest' => [
-        'title' => 'Technocare',
-        'slug' => 'technocare-nuxt-nest',
-        'image' => 'technocare1.png',
-        'images' => ['technocare1.png', 'technocare2.png', 'technocare3.png'],
-        'desc' => 'Company profile Technocare untuk produk-produk aplikasi kesehatan: sistem manajemen klinik dan rumah sakit untuk pendaftaran pasien, rekam medis, farmasi, dan laporan faskes, lengkap dengan halaman modul, layanan, harga, dan berita.',
-        'desc_en' => 'The Technocare company profile for its health application products: a clinic and hospital management system for patient registration, medical records, pharmacy, and facility reports, complete with module, service, pricing, and news pages.',
-        'tech' => 'Nuxt.js + NestJS',
-        'url' => 'https://technocare.id',
-        'type' => 'web',
-    ],
-
     'knowledge-technocare-nuxt-nest' => [
         'title' => 'Knowledge Base Technocare',
         'slug' => 'knowledge-technocare-nuxt-nest',
@@ -456,30 +444,6 @@ return [
         'desc_en' => 'The Ministry of Trade super app — Integrated Internal Services in one place for Kemendag staff: face recognition attendance, electronic official correspondence, integrated scheduling (TNDE, E-SPPD, HRIS), staffing information, and much more. Accessed via Intra Kemendag Single Sign On (SSO).',
         'tech' => 'Flutter',
         'url' => 'https://apps.apple.com/id/app/e-kemendag-mobile/id1531618043',
-        'type' => 'mobile',
-    ],
-
-    'momsjourney-flutter' => [
-        'title' => "Mom's Journey",
-        'slug' => 'momsjourney-flutter',
-        'image' => 'momsjourney1.png',
-        'images' => ['momsjourney1.png', 'momsjourney2.png', 'momsjourney3.png'],
-        'desc' => 'Aplikasi resmi RS Brawijaya Saharjo untuk menemani perjalanan seorang ibu — dari kehamilan dan persalinan hingga pertumbuhan dan perkembangan si kecil. Semua layanan kesehatan ibu dan anak dalam satu aplikasi.',
-        'desc_en' => 'The official Brawijaya Saharjo Hospital app to accompany a mother\'s journey — from pregnancy and childbirth to the growth and development of the little one. All maternal and child health services in one app.',
-        'tech' => 'Flutter',
-        'url' => 'https://play.google.com/store/apps/details?id=com.technocare.momsjourney',
-        'type' => 'mobile',
-    ],
-
-    'dialisacare-flutter' => [
-        'title' => 'DialisaCare Health',
-        'slug' => 'dialisacare-flutter',
-        'image' => 'dialisacare1.png',
-        'images' => ['dialisacare1.png', 'dialisacare2.png', 'dialisacare3.png'],
-        'desc' => 'Aplikasi terintegrasi untuk dokter dan pasien hemodialisis: pemantauan terapi, pengelolaan rekam medis digital, pemesanan layanan HD, serta akses informasi dan bantuan kesehatan — meningkatkan kualitas layanan hemodialisis.',
-        'desc_en' => 'An integrated application for hemodialysis doctors and patients: therapy monitoring, digital medical record management, HD service ordering, and access to health information and assistance — improving the quality of hemodialysis services.',
-        'tech' => 'TypeScript + Flutter',
-        'url' => 'https://play.google.com/store/apps/details?id=com.technocare.dialisacarehealth',
         'type' => 'mobile',
     ],
 
