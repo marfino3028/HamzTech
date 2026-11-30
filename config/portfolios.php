@@ -145,30 +145,6 @@ return [
         'type' => 'web',
     ],
 
-    'zhafirah-cms-php' => [
-        'title' => 'Zhafirah CMS',
-        'slug' => 'zhafirah-cms-php',
-        'image' => 'zhafirahcms1.png',
-        'images' => ['zhafirahcms1.png', 'zhafirahcms2.png', 'zhafirahcms3.png'],
-        'desc' => 'Web CMS untuk mengatur transaksi travel haji & umroh: paket, keberangkatan, pendaftaran, laporan, serta pengaturan marketing rate dollar.',
-        'desc_en' => 'A web CMS to manage Hajj & Umrah travel transactions: packages, departures, registrations, reports, and dollar marketing rate settings.',
-        'tech' => 'PHP 5.4',
-        'url' => 'https://zhafirah.technocare.id',
-        'type' => 'web',
-    ],
-
-    'zhafirah-portal-php' => [
-        'title' => 'Zhafirah Portal',
-        'slug' => 'zhafirah-portal-php',
-        'image' => 'zhafirahportal1.png',
-        'images' => ['zhafirahportal1.png', 'zhafirahportal2.png', 'zhafirahportal3.png'],
-        'desc' => 'Web portal bagi peserta haji untuk membeli paket umroh maupun haji, serta menabung untuk keberangkatan.',
-        'desc_en' => 'A web portal for pilgrims to purchase Umrah or Hajj packages and save up for their departure.',
-        'tech' => 'PHP 5.4',
-        'url' => 'https://zhafirah.technocare.id/zhafirah',
-        'type' => 'web',
-    ],
-
     'ekohort-ci3' => [
         'title' => 'e-Kohort Kemenkes',
         'slug' => 'ekohort-ci3',
