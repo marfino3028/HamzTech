@@ -37,7 +37,7 @@
     </form>
 </section>
 
-<section class="porto papan" aria-label="{{ __('site.nav_portfolio') }}">
+<section class="porto papan" data-masuk aria-label="{{ __('site.nav_portfolio') }}">
     @foreach ($proyek->values() as $i => $p)
         @include('bagian.petak', ['k' => $petak[$i], 'segera' => $i < 2 ? true : null])
     @endforeach
