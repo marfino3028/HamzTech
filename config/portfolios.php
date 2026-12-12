@@ -232,6 +232,19 @@ return [
         'bidang' => 'perjalanan',
     ],
 
+    'padupadan-nuxt-nest' => [
+        'title' => 'Padupadan',
+        'slug' => 'padupadan-nuxt-nest',
+        'image' => 'padupadan1.png',
+        'images' => ['padupadan1.png', 'padupadan2.png', 'padupadan3.png'],
+        'desc' => 'Situs gaya dan jastip. Pengunjung menyusun hijab, makeup, baju, tas, dan sepatu di ruang ganti bergambar, lalu menitipkan barang yang belum dimiliki. Admin membuka event jastip dari ponsel, pembeli mencentang barang, melihat total, dan membayar lewat QRIS atau transfer. Status belanja dan pengiriman terlihat di tautan pesanan.',
+        'desc_en' => 'A style and personal-shopping site. Visitors combine hijabs, makeup, clothes, bags, and shoes in an illustrated fitting room, then order what they do not own yet. Admins open a shopping event from a phone; buyers tick items, see the total, and pay by QRIS or bank transfer. Shopping and delivery status shows on the order link.',
+        'tech' => 'Nuxt.js + NestJS',
+        'url' => 'https://padupadan.hamztech.my.id',
+        'type' => 'web',
+        'bidang' => 'usaha',
+    ],
+
     'farabakehouse-nuxt-nest' => [
         'title' => 'Fara\'s Bake House',
         'slug' => 'farabakehouse-nuxt-nest',
