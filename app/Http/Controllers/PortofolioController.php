@@ -2,131 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use App\Support\Portofolio;
 
+/** Data proyek ada di config/portfolios.php; tidak ada penyuntingan lewat web. */
 class PortofolioController extends Controller
 {
-    private function getPortfolios()
-    {
-        return config('portfolios');
-    }
-
-    // Display all portfolios
     public function index()
     {
-        $data = array_values($this->getPortfolios());
-        return view('portofolio.index', compact('data'));
+        return view('portofolio.index', ['proyek' => Portofolio::semua()]);
     }
 
-    // Show create form
-    public function create()
+    public function show(string $slug)
     {
-        return view('portofolio.create');
-    }
+        $item = Portofolio::satu($slug);
+        abort_unless($item, 404);
 
-    // Store new portfolio
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'desc' => 'required|string',
-            'image' => 'required|string',
-            'images' => 'required|array',
-            'images.*' => 'string',
-        ]);
+        $semua = Portofolio::semua();
+        $urut = $semua->keys();
+        $i = $urut->search($slug);
+        $berikut = $semua[$urut[($i + 1) % $urut->count()]];
+        $serupa = $semua->where('bidang', $item['bidang'])->except([$slug, $berikut['slug']])->take(3);
 
-        $portfolios = $this->getPortfolios();
-        $slug = Str::slug($validated['title']);
-
-        if (isset($portfolios[$slug])) {
-            return redirect()->back()->withErrors(['title' => 'Portfolio with this title already exists']);
-        }
-
-        $portfolios[$slug] = [
-            'title' => $validated['title'],
-            'slug' => $slug,
-            'image' => $validated['image'],
-            'desc' => $validated['desc'],
-            'images' => $validated['images'],
-        ];
-
-        return redirect()->route('portofolio.index')->with('success', 'Portfolio created successfully');
-    }
-
-    // Show single portfolio
-    public function show($slug)
-    {
-        $portfolios = $this->getPortfolios();
-        
-        if (!isset($portfolios[$slug])) {
-            abort(404, 'Portfolio not found');
-        }
-
-        return view('portofolio.show', ['item' => $portfolios[$slug]]);
-    }
-
-    // Show edit form
-    public function edit($slug)
-    {
-        $portfolios = $this->getPortfolios();
-        
-        if (!isset($portfolios[$slug])) {
-            abort(404, 'Portfolio not found');
-        }
-
-        return view('portofolio.edit', ['item' => $portfolios[$slug]]);
-    }
-
-    // Update portfolio
-    public function update(Request $request, $slug)
-    {
-        $portfolios = $this->getPortfolios();
-        
-        if (!isset($portfolios[$slug])) {
-            abort(404, 'Portfolio not found');
-        }
-
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'desc' => 'required|string',
-            'image' => 'required|string',
-            'images' => 'required|array',
-            'images.*' => 'string',
-        ]);
-
-        $newSlug = Str::slug($validated['title']);
-        
-        if ($newSlug !== $slug && isset($portfolios[$newSlug])) {
-            return redirect()->back()->withErrors(['title' => 'Portfolio with this title already exists']);
-        }
-
-        $portfolios[$newSlug] = [
-            'title' => $validated['title'],
-            'slug' => $newSlug,
-            'image' => $validated['image'],
-            'desc' => $validated['desc'],
-            'images' => $validated['images'],
-        ];
-
-        if ($newSlug !== $slug) {
-            unset($portfolios[$slug]);
-        }
-
-        return redirect()->route('portofolio.index')->with('success', 'Portfolio updated successfully');
-    }
-
-    // Delete portfolio
-    public function destroy($slug)
-    {
-        $portfolios = $this->getPortfolios();
-        
-        if (!isset($portfolios[$slug])) {
-            abort(404, 'Portfolio not found');
-        }
-
-        unset($portfolios[$slug]);
-
-        return redirect()->route('portofolio.index')->with('success', 'Portfolio deleted successfully');
+        return view('portofolio.show', compact('item', 'serupa', 'berikut'));
     }
 }
