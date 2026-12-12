@@ -193,6 +193,54 @@ return [
         'type' => 'web',
     ],
 
+    'kasora-nuxt-nest' => [
+        'title' => 'Kasora',
+        'slug' => 'kasora-nuxt-nest',
+        'image' => 'kasora1.png',
+        'images' => ['kasora1.png', 'kasora2.png', 'kasora3.png', 'kasora4.png'],
+        'desc' => 'Aplikasi kasir untuk warung, toko kelontong, dan grosir: harga grosir bertingkat, banyak satuan (pcs, renteng, dus), QRIS dengan nominal otomatis, laci uang, stok dengan HPP rata-rata, dan struk. Tetap bisa jualan tanpa sinyal, lalu nota terkirim satu kali saat online. Dilengkapi dasbor pemilik untuk banyak cabang dan panel platform langganan.',
+        'desc_en' => 'A point-of-sale app for small grocers and wholesalers: tiered wholesale prices, multiple units per product, QRIS with the amount filled in, cash drawer, stock with weighted average cost, and receipts. It keeps selling without a connection and sends each receipt exactly once when back online, with an owner dashboard for multiple branches and a subscription platform panel.',
+        'tech' => 'Nuxt.js + NestJS',
+        'url' => 'https://kasora.hamztech.my.id',
+        'type' => 'web',
+    ],
+
+    'papincam-nuxt-nest' => [
+        'title' => 'Papin Cam',
+        'slug' => 'papincam-nuxt-nest',
+        'image' => 'papincam1.png',
+        'images' => ['papincam1.png', 'papincam2.png', 'papincam3.png'],
+        'desc' => 'Portofolio foto yang bisa dicari lewat kata maupun warna: warna utama tiap foto dihitung saat diunggah dan menjadi dinding tempat foto itu dipajang. CMS dengan dua peran, unggah banyak foto sekaligus, kata kunci, dan judul portofolio baru untuk video atau desain.',
+        'desc_en' => 'A photo portfolio you can search by words or by colour: the main colours of each photo are computed on upload and become the wall it hangs on. The CMS has two roles, bulk upload, keywords, and new portfolio titles for video or design.',
+        'tech' => 'Nuxt.js + NestJS',
+        'url' => 'https://papincam.hamztech.my.id',
+        'type' => 'web',
+    ],
+
+    'materai-sirait-nuxt-nest' => [
+        'title' => 'Materai oleh Sirait & Co',
+        'slug' => 'materai-sirait-nuxt-nest',
+        'image' => 'materai1.png',
+        'images' => ['materai1.png', 'materai2.png', 'materai3.png'],
+        'desc' => 'Layanan e-Meterai dan tanda tangan elektronik di PDF untuk kantor hukum Sirait & Co: unggah dokumen, atur letak meterai dan tanda tangan, undang sampai sepuluh penanda tangan berurutan, bayar dengan QRIS, dan unduh PDF akhirnya. Proses dokumen lewat VIDA, penyelenggara sertifikasi elektronik.',
+        'desc_en' => 'An e-Meterai (electronic stamp duty) and e-signature service for the Sirait & Co law office: upload a PDF, place the stamp and signatures, invite up to ten signers in order, pay with QRIS, and download the final PDF. Documents are processed through VIDA, a certified electronic certificate provider.',
+        'tech' => 'Nuxt.js + NestJS',
+        'url' => 'https://materai.sirait.co',
+        'type' => 'web',
+    ],
+
+    'saksama-svelte-go' => [
+        'title' => 'Saksama',
+        'slug' => 'saksama-svelte-go',
+        'image' => 'saksama1.png',
+        'images' => ['saksama1.png', 'saksama2.png'],
+        'desc' => 'Alat bantu analisis saham IDX dan S&P 500: lampu sinyal harian dengan alasannya, penyaring saham termasuk status syariah, laporan keuangan per emiten, catatan posisi dengan batas rugi dan target, serta akademi gratis berisi pelajaran dan kuis.',
+        'desc_en' => 'A stock analysis tool for the IDX and the S&P 500: daily signal lights with their reasons, a screener including sharia status, per-company financials, position notes with stop and target levels, and a free academy with lessons and quizzes.',
+        'tech' => 'SvelteKit + Go + Python',
+        'url' => 'https://saksama.hamztech.my.id',
+        'type' => 'web',
+    ],
+
     'sirait-nuxt-nest' => [
         'title' => 'Sirait & Co',
         'slug' => 'sirait-nuxt-nest',
@@ -346,18 +394,6 @@ return [
         'desc_en' => 'An online mutual fund platform for PT LiF Manajemen Investasi: open an account from a phone with AI-based eKYC (e-KTP and selfie), buy and sell mutual funds, compare products, run investment simulations, plus a CMS for the operations and finance teams.',
         'tech' => 'Nuxt.js + Laravel + Python AI',
         'url' => 'https://demo.hamztech.my.id',
-        'type' => 'web',
-    ],
-
-    'danapathi-reksadana-nuxt-laravel' => [
-        'title' => 'Danapathi Reksa Dana Online',
-        'slug' => 'danapathi-reksadana-nuxt-laravel',
-        'image' => 'danapathi1.png',
-        'images' => ['danapathi1.png', 'danapathi2.png', 'danapathi3.png'],
-        'desc' => 'Platform reksa dana online untuk Danapathi Asset Management: buka rekening 100% online dengan verifikasi e-KTP, swafoto, dan tanda tangan digital, grafik NAV tiap produk, perbandingan reksa dana dan manajer investasi, serta CMS untuk transaksi dan KYC.',
-        'desc_en' => 'An online mutual fund platform for Danapathi Asset Management: open an account fully online with e-KTP, selfie, and digital signature verification, NAV charts for every product, mutual fund and investment manager comparison, plus a CMS for transactions and KYC.',
-        'tech' => 'Nuxt.js + Laravel + Python AI',
-        'url' => 'https://danapathidemo.hamztech.my.id',
         'type' => 'web',
     ],
 
