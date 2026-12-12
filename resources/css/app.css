@@ -56,6 +56,7 @@ h2 { font-size: var(--t-judul); }
 h3 { font-size: var(--t-sedang); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
 :lang(ja) :is(h1, h2, h3), :lang(zh) :is(h1, h2, h3), :lang(ko) :is(h1, h2, h3) { letter-spacing: -.01em; line-height: 1.18; }
 :lang(ko) { word-break: keep-all; }
+:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; border-radius: var(--r); }
 ::selection { background: var(--emas); color: var(--tinta); }
@@ -132,7 +133,7 @@ p .tautan { display: inline; }
 /* ---------- Pembuka beranda ---------- */
 .pembuka { grid-template-rows: minmax(400px, 52svh) minmax(330px, 38svh); }
 .pembuka__judul { grid-column: 1 / 8; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 22px; padding: var(--isi); border-radius: var(--r); background: var(--biru-tua); color: #fff; }
-.pembuka__judul h1 { margin-bottom: auto; max-width: 12em; }
+.pembuka__judul h1 { margin-bottom: auto; max-width: 12em; white-space: pre-line; }
 .pembuka__judul p { max-width: 38em; font-size: var(--t-teks); }
 .pembuka__layar { min-height: 0; }
 .pembuka__layar--1 { grid-column: 8 / -1; }

@@ -125,7 +125,7 @@ return [
     'contact_offices_open_maps' => '在 Google Maps 中打开',
 
     'contact_placeholder_message' => '例如：我需要一款诊所预约应用，预算约 Rp 10 million。',
-    'contact_offices_intro' => '欢迎到访面谈，，请先通过 WhatsApp 告知我们。',
+    'contact_offices_intro' => '欢迎到访面谈，请先通过 WhatsApp 告知我们。',
 
     'services_wa_text' => '您好 HamzTech，我对您的 :service 服务感兴趣。',
     'portfolio_wa_text' => '您好 HamzTech，我想打造一个类似 :project 的系统。',
@@ -139,8 +139,8 @@ return [
     'home_expertise_mobile' => '移动端',
     'home_expertise_database' => '数据库',
     'home_expertise_devops' => 'DevOps 与工具',
-    'home_about_p1' => '软件工程师，拥有 7 年以上为部委、地方政府、大学、金融科技、医疗及旅游企业构建生产系统的经验，，涵盖后端、API 以及 Web 与移动应用。',
+    'home_about_p1' => '软件工程师，拥有 7 年以上为部委、地方政府、大学、金融科技、医疗及旅游企业构建生产系统的经验，涵盖后端、API 以及 Web 与移动应用。',
     'home_about_p2' => '作为 HamzTech 创始人，我主导项目全流程：从需求分析、架构设计，到开发、发布与维护。我注重先理解业务问题，保持清晰沟通，并编写可维护的代码。',
-    'home_about_availability' => '欢迎软件外包项目、国际远程合同及软件工程师职位，，如条件合适，亦可考虑迁居。',
+    'home_about_availability' => '欢迎软件外包项目、国际远程合同及软件工程师职位，如条件合适，亦可考虑迁居。',
     'cta_availability' => '欢迎客户项目及国际远程软件工程机会。',
 ];

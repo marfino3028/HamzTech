@@ -22,7 +22,7 @@ return [
     'bidang_platform' => 'プラットフォーム・データ',
 
     // Beranda
-    'hero_judul' => '省庁からクバヤ店まで',
+    'hero_judul' => "省庁から\nクバヤ店まで",
     'hero_teks' => 'HamzTech はマルフィノ・ハムザが率いる、インドネシア・ソロのソフトウェア開発会社です。Webサイト、モバイルアプリ、業務システムを開発します。Webサイトは Rp 499.999 から。',
     'hero_aksi' => '無料で見積もる',
     'hero_lihat' => ':n 件の実績を見る',
