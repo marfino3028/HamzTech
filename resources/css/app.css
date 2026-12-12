@@ -118,6 +118,7 @@ p .tautan { display: inline; }
 .layar--ponsel[data-warna='perjalanan'] { background: var(--emas); }
 .layar--ponsel[data-warna='usaha'] { background: var(--biru-tua); }
 .layar--ponsel img { flex: 0 1 30%; min-width: 0; width: 30%; height: auto; border-radius: 12px; }
+.layar--ponsel img:first-child:nth-last-child(2), .layar--ponsel img:first-child:nth-last-child(2) ~ img { flex-basis: 37%; width: 37%; }
 .layar--ponsel img:nth-child(2) { margin-top: 8%; }
 .layar--ponsel img:nth-child(3) { margin-top: 3%; }
 .petak { --ket: 60px; position: relative; display: block; grid-column: span var(--k, 4); min-height: 300px; border-radius: var(--r); overflow: hidden; background: var(--kertas); text-decoration: none; isolation: isolate; }
@@ -469,6 +470,7 @@ main > .profil:last-child { margin-bottom: 0; }
   .harga > h2 { padding-inline: 14px; }
   .harga__paket .tombol { margin-inline: 14px; padding-inline: 10px; }
   .kasus__dek { --lipat: 56px; }
+  .kasus__satu { height: 720px; }
   .kasus__teks dl { grid-template-columns: 1fr 1fr; }
   .alur ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .alur h2 { position: static; max-width: none; grid-column: 1 / -1; margin-bottom: 20px; padding-left: var(--isi); }
@@ -482,6 +484,7 @@ main > .profil:last-child { margin-bottom: 0; }
   .indeks__daftar { grid-column: 1 / -1; }
   .indeks__layar { display: none; }
   .porto .petak__ket span { display: none; }
+  .porto .petak__ket strong { white-space: normal; font-size: 1rem; line-height: 1.2; }
 }
 
 /* Tablet: judul selebar papan, pemilih bidang di samping layar utama */
