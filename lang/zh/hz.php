@@ -160,7 +160,7 @@ return [
     'kontak_kantor' => '四个办公室',
     'kontak_profil' => '关于 Marfino',
     'peta_muat' => '显示 :nama 的地图',
-    'tentang_judul' => '从部委应用到您的业务',
+    'tentang_judul' => 'HamzTech 背后的人',
     'tentang_layanan' => '我们的业务',
     'tentang_kenapa' => '为什么选择 HamzTech',
     'kota_terdekat' => '最近的办公室',

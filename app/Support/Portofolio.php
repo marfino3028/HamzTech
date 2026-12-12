@@ -33,6 +33,8 @@ class Portofolio
         $p['bidang'] = self::bidang($p);
         $p['teknologi'] = array_values(array_filter(array_map('trim', explode('+', $p['tech'] ?? ''))));
         $p['teks'] = app()->getLocale() === 'id' ? $p['desc'] : ($p['desc_en'] ?? $p['desc']);
+        // "HamzUmrah — Portal Jamaah" cukup "HamzUmrah" di petak sempit.
+        $p['pendek'] = trim(preg_split('/\s+[—–|]\s+/u', $p['title'])[0]);
         $p['alamat'] = self::alamat($p['url'] ?? null);
 
         return $p;

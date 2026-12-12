@@ -160,7 +160,7 @@ return [
     'kontak_kantor' => '4つのオフィス',
     'kontak_profil' => 'マルフィノについて',
     'peta_muat' => ':nama の地図を表示',
-    'tentang_judul' => '省庁のアプリから、御社のために',
+    'tentang_judul' => 'HamzTech を作る人',
     'tentang_layanan' => '対応業務',
     'tentang_kenapa' => 'HamzTech が選ばれる理由',
     'kota_terdekat' => '最寄りのオフィス',

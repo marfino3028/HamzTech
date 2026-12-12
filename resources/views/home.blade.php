@@ -20,7 +20,7 @@
     $perBidang = collect(config('bidang.urutan'))->mapWithKeys(fn ($b) => [$b => $proyek->where('bidang', $b)])->filter->isNotEmpty();
     $data = $perBidang->map(fn ($daftar) => [
         'hasil' => __('hz.pilih_hasil', ['n' => $daftar->count()]),
-        'proyek' => $daftar->sortBy(fn ($p) => $p['type'] === 'mobile' ? 1 : 0)->take(3)->values()->map(fn ($p) => ['slug' => $p['slug'], 'judul' => $p['title'], 'ket' => $p['alamat'] ?? implode(', ', $p['teknologi']), 'html' => view('bagian.layar', ['p' => $p, 'segera' => true])->render()]),
+        'proyek' => $daftar->sortBy(fn ($p) => $p['type'] === 'mobile' ? 1 : 0)->take(3)->values()->map(fn ($p) => ['slug' => $p['slug'], 'judul' => $p['pendek'], 'ket' => $p['alamat'] ?? implode(', ', $p['teknologi']), 'html' => view('bagian.layar', ['p' => $p, 'segera' => true])->render()]),
     ]);
 @endphp
 
@@ -37,7 +37,7 @@
     @foreach ($pembuka as $i => $p)
     <a href="/portofolio/{{ $p['slug'] }}" class="petak pembuka__layar pembuka__layar--{{ $i + 1 }}" data-slot="{{ $i }}">
         @include('bagian.layar', ['p' => $p, 'segera' => $i === 0 ? true : null, 'ukur' => $i ? '(max-width: 760px) 50vw, 33vw' : '(max-width: 760px) 100vw, 42vw'])
-        <span class="petak__ket"><strong>{{ $p['title'] }}</strong><span>{{ $p['alamat'] ?? implode(', ', $p['teknologi']) }}</span></span>
+        <span class="petak__ket"><strong>{{ $p['pendek'] }}</strong><span>{{ $p['alamat'] ?? implode(', ', $p['teknologi']) }}</span></span>
     </a>
     @endforeach
     <div class="pembuka__pilih" data-pilih>
@@ -87,6 +87,9 @@
 <section class="layanan papan" data-masuk>
     <div class="layanan__kepala">
         <h2>{{ __('hz.layanan_judul') }}</h2>
+        @if ($c = $proyek['rossieannacraft-nuxt-laravel'] ?? null)
+        <a href="/portofolio/{{ $c['slug'] }}" class="petak">@include('bagian.layar', ['p' => $c])<span class="petak__ket"><strong>{{ $c['pendek'] }}</strong><span>{{ $c['alamat'] }}</span></span></a>
+        @endif
         <div>
             <p>{{ __('hz.layanan_teks') }}</p>
             <a class="tautan" href="/services">{{ __('hz.layanan_semua') }}</a>
@@ -99,7 +102,7 @@
             <h3>{{ $judul }}</h3>
             <ul>@foreach ($isi as $t)<li>{{ $t }}</li>@endforeach</ul>
             @if ($contoh->isNotEmpty())
-            <p>{{ __('hz.layanan_contoh') }}: @foreach ($contoh as $c)<a href="/portofolio/{{ $c['slug'] }}">{{ \Illuminate\Support\Str::before($c['title'], ' —') }}</a>@if (! $loop->last), @endif @endforeach</p>
+            <p>{{ __('hz.layanan_contoh') }}: @foreach ($contoh as $c)<a href="/portofolio/{{ $c['slug'] }}">{{ $c['pendek'] }}</a>@if (! $loop->last), @endif @endforeach</p>
             @endif
         </div>
         @endforeach
@@ -161,8 +164,13 @@
 </section>
 
 {{-- ===== Klien dan partner ===== --}}
+@php
+    // Judul menutup sisa kolom supaya papan selalu penuh: 6 kolom di desktop, 3 di HP.
+    $logo = count(config('company.clients')) + count(config('company.partners'));
+    $sisa = 6 - $logo % 6;
+@endphp
 <section class="percaya papan" data-masuk>
-    <h2>{{ __('hz.percaya_judul') }}</h2>
+    <h2 style="--l:{{ $sisa === 6 ? 3 : max(2, $sisa) }};--b:{{ $sisa === 6 ? 2 : 1 }};--h:{{ 3 - $logo % 3 }}">{{ __('hz.percaya_judul') }}</h2>
     @foreach (['clients' => null, 'partners' => __('site.home_partners_label')] as $grup => $label)
         @foreach (config('company.'.$grup) as $c)
         <a href="{{ $c['url'] }}" target="_blank" rel="noopener" title="{{ $c['name'] }}">
@@ -186,13 +194,17 @@
             <h3>{{ __('hz.bidang_'.$b) }}</h3>
             <ul>
                 @foreach ($daftar as $p)
-                <li><a href="/portofolio/{{ $p['slug'] }}" data-layar="{{ Portofolio::gambar($p['sampul'], 480) }}" @if (Portofolio::tegak($p['sampul'])) data-tegak @endif>{{ \Illuminate\Support\Str::before($p['title'], ' —') }}</a></li>
+                <li><a href="/portofolio/{{ $p['slug'] }}" data-layar="{{ Portofolio::gambar($p['sampul'], 480) }}" data-teks="{{ \Illuminate\Support\Str::limit($p['teks'], 190) }}" @if (Portofolio::tegak($p['sampul'])) data-tegak @endif>{{ str_replace(' — ', ': ', $p['title']) }}</a></li>
                 @endforeach
             </ul>
         </div>
         @endforeach
     </div>
-    <div class="indeks__layar" aria-hidden="true"><img src="{{ Portofolio::gambar($proyek->first()['sampul'], 480) }}" alt="" width="480" height="287" loading="lazy"><p>{{ $proyek->first()['title'] }}</p></div>
+    @php $p = $perBidang->first()->first(); @endphp
+    <div class="indeks__layar" aria-hidden="true"><div>
+        <img src="{{ Portofolio::gambar($p['sampul'], 480) }}" alt="" width="480" height="287" loading="lazy">
+        <p><strong>{{ $p['title'] }}</strong><span>{{ \Illuminate\Support\Str::limit($p['teks'], 190) }}</span></p>
+    </div></div>
 </section>
 
 {{-- ===== Yang didapat ===== --}}

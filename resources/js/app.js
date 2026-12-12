@@ -111,13 +111,15 @@ $$('[data-dek]').forEach((dek) => {
 const indeks = $('[data-indeks]');
 if (indeks) {
   const gambar = $('.indeks__layar img', indeks);
-  const nama = $('.indeks__layar p', indeks);
+  const nama = $('.indeks__layar strong', indeks);
+  const teks = $('.indeks__layar span', indeks);
   const tampil = (e) => {
     const a = e.target.closest('a[data-layar]');
     if (!a) return;
     gambar.src = a.dataset.layar;
     gambar.classList.toggle('tegak', 'tegak' in a.dataset);
     nama.textContent = a.textContent;
+    teks.textContent = a.dataset.teks;
   };
   indeks.addEventListener('mouseover', tampil);
   indeks.addEventListener('focusin', tampil);

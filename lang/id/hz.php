@@ -160,7 +160,7 @@ return [
     'kontak_kantor' => 'Empat kantor',
     'kontak_profil' => 'Tentang Marfino',
     'peta_muat' => 'Tampilkan peta :nama',
-    'tentang_judul' => 'Pernah untuk kementerian, kini untuk Anda',
+    'tentang_judul' => 'Siapa di balik HamzTech',
     'tentang_layanan' => 'Yang kami kerjakan',
     'tentang_kenapa' => 'Kenapa HamzTech',
     'kota_terdekat' => 'Kantor terdekat',

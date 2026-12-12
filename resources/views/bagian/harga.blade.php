@@ -9,10 +9,8 @@
     ];
 @endphp
 <section class="harga papan" id="harga" data-masuk>
-    <div class="harga__kepala">
-        <h2>{{ __('hz.harga_judul') }}</h2>
-        <p>{{ __('hz.harga_teks') }}</p>
-    </div>
+    <h2>{{ __('hz.harga_judul') }}</h2>
+    <p class="harga__kepala">{{ __('hz.harga_teks') }}</p>
     <div class="harga__label" aria-hidden="true">
         @foreach ($baris as $b)<span>{{ __('hz.harga_'.$b) }}</span>@endforeach
     </div>

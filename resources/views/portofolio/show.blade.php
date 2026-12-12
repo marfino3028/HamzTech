@@ -46,7 +46,7 @@
     @foreach ($serupa->values() as $p)
         @include('bagian.petak', ['k' => 4])
     @endforeach
-    <a class="lain__berikut" href="/portofolio/{{ $berikut['slug'] }}"><span>{{ __('hz.d_berikut') }}</span><strong>{{ $berikut['title'] }}</strong></a>
+    <a class="lain__berikut" href="/portofolio/{{ $berikut['slug'] }}"><span>{{ __('hz.d_berikut') }}</span><strong>{{ $berikut['pendek'] }}</strong></a>
 </section>
 
 <dialog class="lampu" data-lampu aria-label="{{ __('hz.d_layar', ['judul' => $item['title']]) }}">

@@ -160,7 +160,7 @@ return [
     'kontak_kantor' => 'Four offices',
     'kontak_profil' => 'About Marfino',
     'peta_muat' => 'Show the map of :nama',
-    'tentang_judul' => 'From ministry apps to your business',
+    'tentang_judul' => 'Who is behind HamzTech',
     'tentang_layanan' => 'What we work on',
     'tentang_kenapa' => 'Why HamzTech',
     'kota_terdekat' => 'Nearest office',

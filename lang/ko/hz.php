@@ -160,7 +160,7 @@ return [
     'kontak_kantor' => '네 곳의 사무실',
     'kontak_profil' => '마르피노 소개',
     'peta_muat' => ':nama 지도 보기',
-    'tentang_judul' => '정부 부처 앱에서 당신의 사업까지',
+    'tentang_judul' => 'HamzTech를 만드는 사람',
     'tentang_layanan' => '하는 일',
     'tentang_kenapa' => '왜 HamzTech인가',
     'kota_terdekat' => '가장 가까운 사무실',
