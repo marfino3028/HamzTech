@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', __('site.nav_contact').' HamzTech')
+@section('judul', __('site.nav_contact').' | HamzTech')
 @section('deskripsi', __('hz.kontak_teks'))
 
 @section('content')

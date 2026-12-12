@@ -54,7 +54,7 @@ const pilih = $('[data-pilih]');
 if (pilih) {
   const data = JSON.parse($('[data-pilihan]').textContent);
   const slot = $$('[data-slot]');
-  const awal = slot.map((s) => ({ href: s.href, html: s.innerHTML }));
+  const awal = slot.map((s) => ({ href: s.getAttribute('href'), html: s.innerHTML }));
   const hasil = $('[data-hasil]', pilih);
   const tombol = $$('[data-b]', pilih);
   const ganti = (s, href, html) => {
@@ -157,7 +157,7 @@ if (porto) {
       const tampak = i > -1 && i < batas;
       if (gerak && tampak && p.hidden) { p.classList.remove('muncul'); void p.offsetWidth; p.classList.add('muncul'); }
       p.hidden = !tampak;
-      if (i > -1) p.style.setProperty('--k', lebar[i]);
+      if (i > -1) { p.style.setProperty('--k', lebar[i]); p.dataset.k = lebar[i]; }
     });
     const sisa = lolos.length - batas;
     lagi.hidden = sisa <= 0;

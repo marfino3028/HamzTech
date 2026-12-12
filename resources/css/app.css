@@ -106,8 +106,8 @@ p .tautan { display: inline; }
 .menu nav { display: grid; background: var(--biru-tua); color: #fff; padding: 8px 20px; }
 .menu nav a { padding: 12px 0; font-size: 1.875rem; font-weight: 650; letter-spacing: -.03em; line-height: 1.15; text-decoration: none; }
 .menu nav a[aria-current] { color: var(--emas); }
-.menu__bahasa { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--sela); }
-.menu__bahasa a { display: grid; place-items: center; min-height: 52px; border-radius: var(--r); background: var(--kertas); font-weight: 600; text-decoration: none; }
+.menu__bahasa { display: flex; flex-wrap: wrap; gap: var(--sela); }
+.menu__bahasa a { flex: 1 1 30%; display: grid; place-items: center; min-height: 52px; border-radius: var(--r); background: var(--kertas); font-weight: 600; text-decoration: none; }
 .menu__bahasa a[aria-current] { background: var(--emas); }
 
 /* ---------- Petak layar proyek ---------- */
@@ -350,7 +350,7 @@ html:not(.js) .kasus__satu h3 { display: none; }
 .saring__hasil { font-size: 1rem; }
 main > div > .porto { margin-top: var(--sela); }
 .porto .petak { height: clamp(320px, 29vw, 540px); }
-.porto .petak[style*=':4'] { height: clamp(280px, 24vw, 440px); }
+.porto .petak[data-k='4'] { height: clamp(280px, 24vw, 440px); }
 .porto .petak.muncul { animation: muncul .35s var(--halus); }
 @keyframes muncul { from { opacity: 0; transform: translateY(14px); } }
 .porto__kosong { grid-column: 1 / -1; display: grid; gap: 20px; padding: clamp(32px, 6vw, 96px) var(--isi); border-radius: var(--r); background: var(--kertas); font-size: var(--t-sedang); }
@@ -576,7 +576,7 @@ main > .profil:last-child { margin-bottom: 0; }
 
   .porto-kepala__judul, .saring { grid-column: 1 / -1; }
   .porto-kepala__judul { gap: 20px; }
-  .porto .petak, .porto .petak[style*=':4'] { --ket: 0px; grid-column: 1 / -1; height: 96px; min-height: 0; }
+  .porto .petak, .porto .petak[data-k='4'] { --ket: 0px; grid-column: 1 / -1; height: 96px; min-height: 0; }
   .porto .petak .layar { inset: 0 auto 0 0; width: 128px; }
   .porto .petak .layar--ponsel { padding: 8px 8px 0; }
   .porto .petak .layar--ponsel img { flex-basis: 46%; width: 46%; border-radius: 5px; }

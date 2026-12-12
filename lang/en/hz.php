@@ -5,7 +5,7 @@ return [
 
     // Umum
     'meta_judul' => 'HamzTech, a software house in Solo, Indonesia',
-    'meta_desk' => 'A software house in Solo, Indonesia, run by Marfino Hamzah. Websites from Rp 499,999, mobile apps, and internal systems for government, universities, and businesses.',
+    'meta_desk' => 'A software house in Solo, Indonesia, run by Marfino Hamzah. Websites from Rp 499.999, mobile apps, and internal systems for government, universities, and businesses.',
     'lompat' => 'Skip to content',
     'menu' => 'Menu',
     'bahasa' => 'Language',
@@ -23,7 +23,7 @@ return [
 
     // Beranda
     'hero_judul' => 'From ministries to kebaya shops',
-    'hero_teks' => 'HamzTech is a software house in Solo, Indonesia, run by Marfino Hamzah. We build websites, mobile apps, and internal systems. Websites start at Rp 499,999.',
+    'hero_teks' => 'HamzTech is a software house in Solo, Indonesia, run by Marfino Hamzah. We build websites, mobile apps, and internal systems. Websites start at Rp 499.999.',
     'hero_aksi' => 'Get a free estimate',
     'hero_lihat' => 'See :n projects',
     'pilih_judul' => 'Find work close to yours',
