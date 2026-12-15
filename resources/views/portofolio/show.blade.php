@@ -1,62 +1,49 @@
 @extends('layouts.app')
 
-@section('judul', $item['title'].' | HamzTech')
-@section('deskripsi', \Illuminate\Support\Str::limit($item['teks'], 155))
-@section('gambar', asset('images/portfolio/'.rawurlencode($item['sampul'])))
+@section('mainClass', '')
 
 @section('content')
+
 @php
-    use App\Support\Portofolio;
-    $ponsel = Portofolio::tegak($item['sampul']);
-    $gambar = array_values(array_unique([$item['sampul'], ...$item['images']]));
-    $toko = in_array($item['alamat'], ['App Store', 'Google Play', 'Telegram'], true);
-    $waSerupa = 'https://wa.me/6289626312680?text='.rawurlencode(__('site.portfolio_wa_text', ['project' => $item['title']]));
+    $actions = [];
+    if (!empty($item['url'])) {
+        $actions[] = ['url' => $item['url'], 'label' => trim(str_replace('↗', '', __('site.portfolio_visit')))];
+    }
+    $actions[] = ['url' => 'https://wa.me/6289626312680?text=' . rawurlencode(__('site.portfolio_wa_text', ['project' => $item['title']])), 'label' => __('site.portfolio_similar_cta')];
 @endphp
-<article class="rinci papan {{ $ponsel ? 'rinci--ponsel' : '' }}">
-    <div class="rinci__judul">
-        <a class="tautan" href="/portofolio">{{ __('hz.d_semua') }}</a>
-        <h1>{{ $item['title'] }}</h1>
-        <p>{{ $item['teks'] }}</p>
-        <div class="baris">
-            @if (! empty($item['url']))
-            <a class="tombol" href="{{ $item['url'] }}" target="_blank" rel="noopener">{{ $toko ? __('hz.d_buka_app', ['toko' => $item['alamat']]) : __('hz.d_buka') }}</a>
-            @endif
-            <a class="{{ empty($item['url']) ? 'tombol' : 'tautan' }}" href="{{ $waSerupa }}" target="_blank" rel="noopener">{{ __('hz.d_serupa') }}</a>
-        </div>
+
+@include('partials.page-hero', [
+    'back'    => ['url' => '/portofolio', 'label' => __('site.portfolio_back_short')],
+    'eyebrow' => ($item['type'] ?? 'web') === 'mobile' ? __('site.portfolio_type_mobile') : __('site.portfolio_type_web'),
+    'title'   => $item['title'],
+    'badges'  => !empty($item['tech']) ? array_map('trim', explode('+', $item['tech'])) : [],
+    'actions' => $actions,
+])
+
+<section class="max-w-6xl mx-auto px-6 -mt-10 relative z-10" x-data="{ showModal: false, modalImg: '' }">
+    <div class="card p-7 reveal">
+        <p class="text-slate-600 leading-relaxed whitespace-pre-line">{{ app()->getLocale() === 'id' ? $item['desc'] : ($item['desc_en'] ?? $item['desc']) }}</p>
     </div>
-    <dl class="rinci__fakta">
-        <div><dt>{{ __('hz.d_bidang') }}</dt><dd><a href="/portofolio?bidang={{ $item['bidang'] }}">{{ __('hz.bidang_'.$item['bidang']) }}</a></dd></div>
-        <div><dt>{{ __('hz.d_teknologi') }}</dt><dd>{{ implode(', ', $item['teknologi']) }}</dd></div>
-        @if ($item['alamat'])<div><dt>{{ __('hz.d_alamat') }}</dt><dd>{{ $item['alamat'] }}</dd></div>@endif
-    </dl>
-    <div class="rinci__layar" data-galeri data-n="{{ count($gambar) }}">
-        <h2 class="sr">{{ __('hz.d_layar', ['judul' => $item['title']]) }}</h2>
-        @foreach ($gambar as $g)
-        @php [$l, $t] = Portofolio::ukuran($g); @endphp
-        <a href="{{ Portofolio::gambar($g, 1600) }}" data-lebar="{{ $l }}" data-tinggi="{{ $t }}">
-            <img src="{{ Portofolio::gambar($g, 960) }}" @if ($s = Portofolio::srcset($g)) srcset="{{ $s }}" sizes="{{ $ponsel ? '(max-width: 760px) 50vw, 300px' : ($loop->first ? '(max-width: 760px) 100vw, 62vw' : '(max-width: 760px) 100vw, 50vw') }}" @endif
-                 width="{{ $l }}" height="{{ $t }}" alt="{{ __('hz.d_gambar', ['n' => $loop->iteration, 'judul' => $item['title']]) }}" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
-        </a>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+        @foreach ($item['images'] as $img)
+        <button type="button" class="card card-hover overflow-hidden text-left reveal {{ $loop->index % 3 == 1 ? 'reveal-d1' : ($loop->index % 3 == 2 ? 'reveal-d2' : '') }}"
+                @click="showModal = true; modalImg = '{{ asset('images/portfolio/' . $img) }}'">
+            <img src="{{ asset('images/portfolio/' . $img) }}" alt="{{ $item['title'] }} screenshot {{ $loop->iteration }}" class="shot w-full" loading="lazy">
+        </button>
         @endforeach
     </div>
-</article>
 
-<section class="lain papan" data-masuk>
-    <h2>{{ $serupa->isNotEmpty() ? __('hz.d_lain') : __('hz.d_berikut') }}</h2>
-    @foreach ($serupa->values() as $p)
-        @include('bagian.petak', ['k' => 4])
-    @endforeach
-    <a class="lain__berikut" href="/portofolio/{{ $berikut['slug'] }}"><span>{{ __('hz.d_berikut') }}</span><strong>{{ $berikut['pendek'] }}</strong></a>
+    <div x-show="showModal" x-transition style="display:none"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4"
+         @click.self="showModal = false" @keydown.escape.window="showModal = false">
+        <div class="relative">
+            <img :src="modalImg" class="max-h-[88vh] max-w-full rounded-2xl shadow-2xl" alt="">
+            <button @click="showModal = false" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-navy-900 text-2xl font-bold shadow-lg" aria-label="Close">&times;</button>
+        </div>
+    </div>
 </section>
 
-<dialog class="lampu" data-lampu aria-label="{{ __('hz.d_layar', ['judul' => $item['title']]) }}">
-    <img src="data:," alt="">
-    <div class="lampu__aksi">
-        <button type="button" data-mundur>{{ __('hz.sebelum') }}</button>
-        <button type="button" data-maju>{{ __('hz.lanjut') }}</button>
-        <button type="button" data-tutup>{{ __('hz.tutup') }}</button>
-    </div>
-</dialog>
+@include('partials.cta')
 
-@include('bagian.penutup')
 @endsection

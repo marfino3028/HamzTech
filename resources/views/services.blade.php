@@ -1,42 +1,43 @@
 @extends('layouts.app')
 
-@section('judul', __('site.nav_services').' | HamzTech')
-@section('deskripsi', __('hz.jasa_teks'))
+@section('mainClass', '')
 
 @section('content')
-@php
-    $wa = fn ($j) => 'https://wa.me/6289626312680?text='.rawurlencode(__('site.services_wa_text', ['service' => $j]));
-    $layar = collect(['konvertin-nuxt-nest', 'e-kemendag-flutter', 'hamzland-nuxt-nest'])->map(fn ($s) => $proyek[$s] ?? null)->filter();
-@endphp
-<section class="jasa-kepala papan">
-    <div class="jasa-kepala__judul">
-        <h1>{{ __('hz.jasa_judul') }}</h1>
-        <p>{{ __('hz.jasa_teks') }}</p>
-        <div class="baris"><a class="tombol" href="https://wa.me/6289626312680?text={{ rawurlencode(__('site.home_hero_cta_wa_text')) }}" target="_blank" rel="noopener">{{ __('hz.hero_aksi') }}</a><a class="tautan" href="#harga">{{ __('hz.dua_sh_a') }}</a></div>
-    </div>
-    @foreach ($layar as $p)
-    <a href="/portofolio/{{ $p['slug'] }}" class="petak">
-        @include('bagian.layar', ['segera' => $loop->first ? true : null, 'maks' => 2])
-        <span class="petak__ket"><strong>{{ $p['title'] }}</strong><span>{{ implode(', ', $p['teknologi']) }}</span></span>
-    </a>
-    @endforeach
-</section>
 
-<section class="jasa papan" data-masuk>
-    @foreach (['software' => [1, 2, 3, 4], 'komputer' => [5, 6, 7, 8]] as $grup => $nomor)
-    <div class="jasa__grup jasa__grup--{{ $grup }}">
-        <h2>{{ __('hz.jasa_'.$grup) }}</h2>
-        @foreach ($nomor as $i)
-        <div class="jasa__satu">
-            <h3>{{ __("hz.jasa_{$i}_j") }}</h3>
-            <p>{{ __("hz.jasa_{$i}_t") }}</p>
-            <a class="tautan" href="{{ $wa(__("hz.jasa_{$i}_j")) }}" target="_blank" rel="noopener" aria-label="{{ __('hz.jasa_tanya') }}: {{ __("hz.jasa_{$i}_j") }}">{{ __('hz.jasa_tanya') }}</a>
+@include('partials.page-hero', [
+    'eyebrow' => __('site.nav_services'),
+    'title'   => __('site.services_hero_title'),
+    'lede'    => __('site.services_hero_lede'),
+])
+
+@php
+    // Ikon per urutan layanan di routes/web.php
+    $icons = [
+        'M2 5h20v12H2zM8 21h8M12 17v4',
+        'M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.3 2.3-2-2z',
+        'M3 3v18h18M7 14l4-4 3 3 5-6',
+        'M13 10V3L4 14h7v7l9-11h-7z',
+        'M16 18l6-6-6-6M8 6l-6 6 6 6',
+        'M3 3h18v18H3zM3 9h18M9 21V9',
+        'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z',
+        'M21 12a9 9 0 01-13.3 7.9L3 21l1.1-4.6A9 9 0 1121 12z',
+    ];
+@endphp
+
+<section class="max-w-6xl mx-auto px-6 -mt-10 relative z-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        @foreach ($services as $i => $service)
+        <div class="card card-hover p-7 flex flex-col reveal {{ $i % 3 == 1 ? 'reveal-d1' : ($i % 3 == 2 ? 'reveal-d2' : '') }}">
+            <span class="icon-chip {{ $i % 2 ? 'gold' : '' }} mb-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$i % count($icons)] }}"/></svg></span>
+            <h2 class="font-bold text-lg text-navy-900 mb-2">{{ $service['title'] }}</h2>
+            <p class="text-sm text-slate-500 flex-1">{{ $service['desc'] }}</p>
+            <a href="https://wa.me/6289626312680?text={{ rawurlencode(__('site.services_wa_text', ['service' => $service['title']])) }}" target="_blank"
+               class="btn btn-ghost text-sm mt-6 self-start">{{ __('site.home_contact_wa') }}</a>
         </div>
         @endforeach
     </div>
-    @endforeach
 </section>
 
-@include('bagian.harga')
-@include('bagian.penutup')
+@include('partials.cta')
+
 @endsection

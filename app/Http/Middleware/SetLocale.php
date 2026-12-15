@@ -9,39 +9,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SetLocale
 {
-    /**
-     * Urutan: pilihan pengunjung (session, atau ?lang= pada tautan), lalu bahasa
-     * perambannya, lalu Inggris sebagai bawaan (permintaan pemilik).
-     */
+    /** Terapkan bahasa dari session (default: en). */
     public function handle(Request $request, Closure $next): Response
     {
-        $ada = array_keys(config('site_locales'));
-        if (in_array($request->query('lang'), $ada, true)) {
-            session(['locale' => $request->query('lang')]);
-        }
-        $locale = session('locale');
-        if (! in_array($locale, $ada, true)) {
-            $locale = $this->dariPeramban($request, $ada) ?? 'en';
+        // default English (sesuai permintaan pemilik; pilihan pengunjung disimpan di session)
+        $locale = session('locale', 'en');
+        if (! array_key_exists($locale, config('site_locales'))) {
+            $locale = 'en';
         }
         App::setLocale($locale);
 
-        $response = $next($request);
-        $response->headers->set('Vary', 'Accept-Language, Cookie', false);
-
-        return $response;
-    }
-
-    private function dariPeramban(Request $request, array $ada): ?string
-    {
-        foreach ($request->getLanguages() as $bahasa) {
-            $kode = strtolower(substr($bahasa, 0, 2));
-            // "in" adalah kode lama bahasa Indonesia di sebagian perangkat Android.
-            $kode = $kode === 'in' ? 'id' : $kode;
-            if (in_array($kode, $ada, true)) {
-                return $kode;
-            }
-        }
-
-        return null;
+        return $next($request);
     }
 }

@@ -40,11 +40,3 @@ Kami percaya bahwa teknologi harus menjadi alat bantu, bukan beban. Oleh karena 
 
 Kami melayani secara online maupun door-to-door untuk wilayah:
 Solo, Klaten, Cikarang, dan Jakarta Pusat
-
-⸻
-
-🔧 Catatan pengembangan
-
-- Data proyek: config/portfolios.php. Pengelompokan bidang dan sampul: config/bidang.php.
-- Setelah menambah gambar di public/images/portfolio jalankan `php artisan porto:gambar`, lalu commit isi public/images/porto (webp kecil). Tanpa itu halaman tetap jalan, tetapi memuat PNG asli.
-- Setelah mengubah CSS/JS jalankan `npm run build` dan commit public/assets; deploy tidak menjalankan npm.
