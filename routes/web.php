@@ -40,6 +40,8 @@ Route::get('/services', function () {
 Route::view('/contact', 'contact');
 
 Route::get('/portofolio', [PortofolioController::class, 'index'])->name('portofolio.index');
+// Wezata berganti nama menjadi Liburania Experiences; tautan lama tetap jalan.
+Route::permanentRedirect('/portofolio/wezata-flutter-go', '/portofolio/liburania-experiences');
 Route::get('/portofolio/{slug}', [PortofolioController::class, 'show'])->name('portofolio.show');
 
 Route::view('/jasa-it-solo', 'lokasi.solo');

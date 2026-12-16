@@ -543,18 +543,6 @@ return [
         'type' => 'mobile',
     ],
 
-    'wezata-flutter-go' => [
-        'title' => 'Wezata',
-        'slug' => 'wezata-flutter-go',
-        'image' => 'wezata1.png',
-        'images' => ['wezata1.png', 'wezata2.png', 'wezata3.png'],
-        'desc' => 'Aplikasi liburan & wisata — temukan dan pesan tiket destinasi wisata dengan mudah.',
-        'desc_en' => 'A holiday and tourism app — discover and book tickets to tourist destinations with ease.',
-        'tech' => 'Flutter + Go',
-        'url' => 'https://apps.apple.com/id/app/wezata/id6751820233',
-        'type' => 'mobile',
-    ],
-
     'jatrav-flutter' => [
         'title' => 'Jatrav',
         'slug' => 'jatrav-flutter',
@@ -608,8 +596,8 @@ return [
      * Tinggal pindahkan kembali ke array di atas + pastikan file gambarnya ada.
      * Cek 2026-09-28: mirotaklik.id tidak resolve (DNS), listing Play Store PIP
      * Kemenkeu 404, zigra.co.id "Domain Expired". Listing Play com.liburania.wezata
-     * dan com.mobilereseller.liburania adalah Wezata dan Jatrav versi Android,
-     * sudah tercakup entri 'wezata-flutter-go' dan 'jatrav-flutter'.
+     * dan com.mobilereseller.liburania adalah Liburania Experiences (dulu Wezata) dan
+     * Jatrav versi Android, sudah tercakup entri 'liburania-experiences' dan 'jatrav-flutter'.
      *
      * 'mirotaklik-erp' => [
      *     'title' => 'Mirotaklik', 'slug' => 'mirotaklik-erp',

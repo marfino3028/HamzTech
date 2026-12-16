@@ -35,7 +35,7 @@ return [
             'role' => ['id' => 'Full-stack developer', 'en' => 'Full-stack developer'],
             'result' => ['id' => 'Sistem pelaporan berbasis web yang berjalan di lingkungan Pemda DIY.', 'en' => 'A web-based reporting system running across the Yogyakarta regional government.'],
         ],
-        'wezata-flutter-go' => [
+        'liburania-experiences' => [
             'area' => ['id' => 'Travel · Mobile & Web', 'en' => 'Travel · Mobile & Web'],
             'problem' => ['id' => 'Bisnis tiket wisata butuh aplikasi pemesanan, kanal agen, dan aplikasi penukaran tiket di lokasi.', 'en' => 'A travel ticket business needed a booking app, an agent channel, and a ticket redemption app on site.'],
             'role' => ['id' => 'Mobile & backend developer', 'en' => 'Mobile & backend developer'],
