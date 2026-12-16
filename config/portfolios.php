@@ -495,6 +495,30 @@ return [
 
     // ===== Aplikasi mobile (Play Store / App Store) =====
 
+    'aroma-palace' => [
+        'title' => 'Aroma Palace',
+        'slug' => 'aroma-palace',
+        'image' => 'aromapalace1.jpg',
+        'images' => ['aromapalace1.jpg', 'aromapalace2.jpg', 'aromapalace3.jpg'],
+        'desc' => 'Aplikasi belanja parfum Dubai dan Timur Tengah: katalog dengan pilihan ukuran botol, voucher, poin Royale, pembayaran dengan status pesanan, serta pengiriman atau ambil di butik. Tersedia di App Store dan Google Play.',
+        'desc_en' => 'A shopping app for Dubai and Middle Eastern perfumes: a catalogue with bottle-size options, vouchers, Royale points, payments with order status, and home delivery or boutique pickup. Available on the App Store and Google Play.',
+        'tech' => 'Laravel + React',
+        'url' => 'https://apps.apple.com/id/app/aroma-palace/id6825154655',
+        'type' => 'mobile',
+    ],
+
+    'liburania-experiences' => [
+        'title' => 'Liburania Experiences',
+        'slug' => 'liburania-experiences',
+        'image' => 'liburaniaexp1.jpg',
+        'images' => ['liburaniaexp1.jpg', 'liburaniaexp2.jpg', 'liburaniaexp3.jpg'],
+        'desc' => 'Generasi baru aplikasi Wezata: pesan tiket wisata, ambil antrean wahana dan tukar tiket wahana lewat QR, jelajahi peta tempat wisata, serta kumpulkan Poin dan Gems dari Treasure Hunt.',
+        'desc_en' => 'The new generation of the Wezata app: book attraction tickets, join ride queues and redeem ride tickets by QR, explore attraction maps, and collect Points and Gems from Treasure Hunt.',
+        'tech' => 'Flutter + Go',
+        'url' => 'https://apps.apple.com/id/app/liburania-experiences/id6751820233',
+        'type' => 'mobile',
+    ],
+
     'e-kemendag-flutter' => [
         'title' => 'E-Kemendag',
         'slug' => 'e-kemendag-flutter',
