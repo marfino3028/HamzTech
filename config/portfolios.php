@@ -493,6 +493,18 @@ return [
         'type' => 'web',
     ],
 
+    'sihadir-next-nest' => [
+        'title' => 'SiHadir — Presensi QR Kampus',
+        'slug' => 'sihadir-next-nest',
+        'image' => 'sihadir1.png',
+        'images' => ['sihadir1.png', 'sihadir2.png', 'sihadir3.png', 'sihadir4.png', 'sihadir5.png', 'sihadir6.png'],
+        'desc' => 'Sistem presensi mahasiswa dan dosen anti titip absen. Dosen membuka sesi dan menampilkan QR yang berganti tiap 15 detik, mahasiswa scan dari HP dengan GPS aktif di dalam radius kelas dan wajib selfie. Satu akun hanya untuk satu HP, percobaan curang tercatat, status terlambat dan alpa terisi otomatis, rekap per kelas bisa diunduh CSV, serta panel admin untuk pengguna, kelas, dan kehadiran dosen.',
+        'desc_en' => 'A student and lecturer attendance system that stops proxy check-ins. The lecturer opens a session and shows a QR code that changes every 15 seconds; students scan it on their phones with GPS on, inside the classroom radius, and take a selfie. Each account is bound to one phone, cheating attempts are logged, late and absent statuses fill in automatically, class reports export to CSV, and an admin panel manages users, classes, and lecturer attendance.',
+        'tech' => 'Next.js + NestJS',
+        'url' => 'https://presensi.hamztech.my.id',
+        'type' => 'web',
+    ],
+
     // ===== Aplikasi mobile (Play Store / App Store) =====
 
     'aroma-palace' => [
