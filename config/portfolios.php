@@ -169,6 +169,30 @@ return [
         'type' => 'web',
     ],
 
+    'technocare-nuxt-nest' => [
+        'title' => 'Technocare',
+        'slug' => 'technocare-nuxt-nest',
+        'image' => 'technocare1.png',
+        'images' => ['technocare1.png', 'technocare2.png', 'technocare3.png'],
+        'desc' => 'Website produk Technocare, SIM klinik dan rumah sakit yang terintegrasi SATUSEHAT. Menampilkan modul-modulnya: appointment dokter, worklist poliklinik umum dan spesialis, rekam medis digital, resep elektronik yang langsung terhubung ke farmasi, warehouse (master obat/alkes, distribusi, perencanaan obat), dan finance (jurnal transaksi, AP dokter, AR, laporan keuangan). Dilengkapi halaman profil, fitur dan modul, layanan, harga, berita regulasi dan tips klinik, newsletter, serta formulir jadwal demo dan konsultasi.',
+        'desc_en' => 'The product website for Technocare, a clinic and hospital management system integrated with SATUSEHAT. It presents the modules: doctor appointments, general and specialist outpatient worklists, digital medical records, e-prescriptions sent straight to the pharmacy, warehouse (drug and medical supply master data, distribution, drug planning), and finance (transaction journals, doctor payables, receivables, financial reports). It also has profile, features and modules, services, pricing, regulation and clinic-tips news, a newsletter, and demo and consultation booking forms.',
+        'tech' => 'Nuxt.js + NestJS',
+        'url' => 'https://technocare.id',
+        'type' => 'web',
+    ],
+
+    'knowledge-technocare-nuxt-nest' => [
+        'title' => 'Knowledge Base Technocare (KMS)',
+        'slug' => 'knowledge-technocare-nuxt-nest',
+        'image' => 'knowledgetechnocare1.png',
+        'images' => ['knowledgetechnocare1.png', 'knowledgetechnocare2.png', 'knowledgetechnocare3.png'],
+        'desc' => 'Knowledge management system dan pusat bantuan untuk pengguna SIM Technocare. Panduan disusun per modul dan bisa dicari: worklist perawat dan dokter, farmasi dan resep elektronik, laboratorium, radiologi, fisioterapi, pendaftaran pasien, poliklinik, kasir, IGD, warehouse, finance, mapping SATU SEHAT (KFA, LOINC, IHS), BPJS (iCare, PCare, VClaim), hemodialisa dan PHR, serta kamar bedah. Ada halaman FAQ, UAT, dan kontak; artikel lengkap dibuka setelah pengguna masuk dengan akunnya.',
+        'desc_en' => 'A knowledge management system and help centre for Technocare users. Guides are organised by module and searchable: nurse and doctor worklists, pharmacy and e-prescriptions, laboratory, radiology, physiotherapy, patient registration, outpatient clinics, cashier, emergency, warehouse, finance, SATU SEHAT mapping (KFA, LOINC, IHS), BPJS (iCare, PCare, VClaim), hemodialysis and PHR, and operating theatre. It has FAQ, UAT and contact pages; full articles open once a user signs in with their account.',
+        'tech' => 'Nuxt.js + NestJS',
+        'url' => 'https://knowledge.technocare.id',
+        'type' => 'web',
+    ],
+
     'pratamainnovation-nuxt-laravel' => [
         'title' => 'Pratama Tech Innovations',
         'slug' => 'pratamainnovation-nuxt-laravel',
@@ -540,6 +564,30 @@ return [
         'desc_en' => 'The Ministry of Trade super app — Integrated Internal Services in one place for Kemendag staff: face recognition attendance, electronic official correspondence, integrated scheduling (TNDE, E-SPPD, HRIS), staffing information, and much more. Accessed via Intra Kemendag Single Sign On (SSO).',
         'tech' => 'Flutter',
         'url' => 'https://apps.apple.com/id/app/e-kemendag-mobile/id1531618043',
+        'type' => 'mobile',
+    ],
+
+    'momsjourney-flutter' => [
+        'title' => "Mom's Journey",
+        'slug' => 'momsjourney-flutter',
+        'image' => 'momsjourney1.png',
+        'images' => ['momsjourney1.png', 'momsjourney2.png', 'momsjourney3.png'],
+        'desc' => 'Aplikasi Technocare untuk RS Brawijaya Saharjo yang menemani perjalanan seorang ibu, dari kehamilan dan persalinan hingga tumbuh kembang si kecil. Layanan kesehatan ibu dan anak dikumpulkan dalam satu aplikasi.',
+        'desc_en' => 'A Technocare app for Brawijaya Saharjo Hospital that accompanies a mother\'s journey, from pregnancy and childbirth to the little one\'s growth and development. Maternal and child health services are gathered in one app.',
+        'tech' => 'Flutter',
+        'url' => '',
+        'type' => 'mobile',
+    ],
+
+    'dialisacare-flutter' => [
+        'title' => 'DialisaCare Health',
+        'slug' => 'dialisacare-flutter',
+        'image' => 'dialisacare1.png',
+        'images' => ['dialisacare1.png', 'dialisacare2.png', 'dialisacare3.png'],
+        'desc' => 'Aplikasi Technocare untuk dokter dan pasien hemodialisa (PT Abada Inti Medika). Dokter masuk dengan aman, memantau daftar pasien HD secara real-time, melihat perkembangan terapi, dan membuka catatan kesehatan digital pasien. Pasien bisa Travel HD (cuci darah di klinik afiliasi lain, BPJS atau mandiri), booking unit HD terjadwal tanpa antre, mengisi PHR (personal health record), live chat dan FAQ lewat Talk To Lisa, melihat lokasi klinik afiliasi, membaca berita hemodialisa, dan membeli alat kesehatan serta obat tanpa resep.',
+        'desc_en' => 'A Technocare app for hemodialysis doctors and patients (PT Abada Inti Medika). Doctors sign in securely, monitor their HD patient list in real time, follow therapy progress, and open patients\' digital health records. Patients can use Travel HD (dialysis at another affiliated clinic, via BPJS or self-paid), book scheduled HD units without queueing, keep a PHR (personal health record), get live chat and FAQ help through Talk To Lisa, find affiliated clinics, read hemodialysis news, and buy medical supplies and over-the-counter medicine.',
+        'tech' => 'TypeScript + Flutter',
+        'url' => 'https://play.google.com/store/apps/details?id=com.technocare.dialisacarehealth',
         'type' => 'mobile',
     ],
 
